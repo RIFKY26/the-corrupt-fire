@@ -95,6 +95,24 @@ layeredimage Evan:
         attribute yell:
             "Evan_yell"
 
+#For Battle Sprite and Animation
+image Evan Idle = "images/Evan/Base/base.png" # TODO: Ganti dengan sprite asli Evan
+
+image Evan Engage = "images/Evan/BattleSprite/Untitled31_20261130080432.png"
+
+image Evan Attack:
+    "images/Evan/BattleSprite/Untitled41_20261130074239.png"
+    pause 0.2
+    "images/Evan/BattleSprite/Untitled41_20261130074905.png"
+    pause 0.1
+    "images/Evan/BattleSprite/Untitled43_20261130081111.png"
+    pause 0.5
+    "Evan Idle"
+
+image Evan Hit = "images/Evan/Base/base.png" # TODO: Ganti dengan sprite asli Evan
+
+image Evan Dead = "images/Evan/BattleSprite/dead.png"
+
 #-----------------------------
 
 #For Hanama Sprites
@@ -120,9 +138,67 @@ layeredimage Hanama:
 
 #For Himsah Sprites
 
+image Himsah_Base = "images/Himsah/Base/base.png"
+image Himsah_smile = "images/Himsah/Expression/smile.png"
+
+layeredimage Himsah:
+    group base:
+        attribute base default:
+            "Himsah_Base"
+    group expression:
+        attribute smile default:
+            "Himsah_smile"
+
+#For Battle Sprite and Animation
+image Himsah Idle = "images/Himsah/BattleSprite/idle.png" # TODO: Ganti dengan sprite asli Himsah
+
+image Himsah Engage = "images/Himsah/BattleSprite/engage.png" # TODO: Ganti dengan sprite asli Himsah
+
+image Himsah Attack:
+    "images/Himsah/BattleSprite/attack_1.png" # TODO: Ganti dengan sprite asli Himsah
+    pause 0.2
+    "images/Himsah/BattleSprite/attack_2.png" # TODO: Ganti dengan sprite asli Himsah
+    pause 0.1
+    "images/Himsah/BattleSprite/attack_3.png" # TODO: Ganti dengan sprite asli Himsah
+    pause 0.5
+    "Himsah Idle"
+
+image Himsah Hit = "images/Himsah/BattleSprite/hit.png" # TODO: Ganti dengan sprite asli Himsah
+
+image Himsah Dead = "images/Himsah/BattleSprite/dead.png" # TODO: Ganti dengan sprite asli Himsah
+
 #-----------------------------
 
 #For Rapwobo Sprites
+
+image Rapwobo_Base = "images/Rapwobo/Base/base.png"
+image Rapwobo_smile = "images/Rapwobo/Expression/smile.png"
+
+layeredimage Rapwobo:
+    group base:
+        attribute base default:
+            "Rapwobo_Base"
+    group expression:
+        attribute smile default:
+            "Rapwobo_smile"
+
+#For Battle Sprite and Animation
+image Rapwobo Idle = "images/Rapwobo/BattleSprite/idle.png" # TODO: Ganti dengan sprite asli Rapwobo
+
+image Rapwobo Engage = "images/Rapwobo/BattleSprite/engage.png" # TODO: Ganti dengan sprite asli Rapwobo
+
+image Rapwobo Attack:
+    "images/Rapwobo/BattleSprite/attack_1.png" # TODO: Ganti dengan sprite asli Rapwobo
+    pause 0.2
+    "images/Rapwobo/BattleSprite/attack_2.png" # TODO: Ganti dengan sprite asli Rapwobo
+    pause 0.1
+    "images/Rapwobo/BattleSprite/attack_3.png" # TODO: Ganti dengan sprite asli Rapwobo
+    pause 0.5
+    "Rapwobo Idle"
+
+image Rapwobo Hit = "images/Rapwobo/BattleSprite/hit.png" # TODO: Ganti dengan sprite asli Rapwobo
+
+image Rapwobo Dead = "images/Rapwobo/BattleSprite/dead.png" # TODO: Ganti dengan sprite asli Rapwobo
 
 #-----------------------------
 
