@@ -1,3 +1,5 @@
+# Cara pakai: call battlenode(player_char="Evan", enemy_char="Himsah", battle_bg="City", battle_bgm="audio/Music/Flutter.mp3", player_hp=4, enemy_hp=5)
+
 #Inisialisasi variabel yang dibutuhkan
 init python:
     playerAttack = "None"
@@ -10,16 +12,16 @@ init python:
 
 #Inisialisasi Screen
 #untuk display nyawa player
-screen playerHealthUI():
+screen playerHealthUI(player_char):
     frame:
         xalign 0.0 yalign 0.0 xpadding 20 ypadding 20
-        text "Valerie: [playerHealth]"
+        text "[player_char]: [playerHealth]"
 
 #untuk display nyawa musuh
-screen enemyHealthUI():
+screen enemyHealthUI(enemy_char):
     frame:
         xalign 1.0 yalign 0.0 xpadding 20 ypadding 20
-        text "Cops: [enemyHealth]"
+        text "[enemy_char]: [enemyHealth]"
 
 #Untuk memulai clashing
 screen engageButton():
@@ -62,13 +64,13 @@ screen PickAttack():
         xalign 0.6 yalign 0.3 xpadding 20 ypadding 20
         text "[enemyAttack]"
 
-label clashing:
+label clashing(player_char, enemy_char):
     hide screen engageButton
     $ cdTime = renpy.random.randint(1, 3)
     $ attackTime = 1
-    show Valerie Engage:
+    show expression (player_char + " Engage") as battle_player_sprite:
         linear 0.3 xalign 0.4
-    show Police Engage:
+    show expression (enemy_char + " Engage") as battle_enemy_sprite:
         linear 0.3 xalign 0.6 
     $ enemyAttack = renpy.random.choice(["Rock", "Paper", "Scissor"])
     
@@ -80,21 +82,21 @@ label clashing:
     if playerAttack == "None":
         #Lose Clash
         play sound sfx_slap
-        show Valerie Hit:
+        show expression (player_char + " Hit") as battle_player_sprite:
             linear 0.1 xalign 0.2
-        show Police Attack:
+        show expression (enemy_char + " Attack") as battle_enemy_sprite:
             linear 0.1 xalign 0.4
         with Pause(0.5)
 
         "You are too late!!{nw=1}"
         "Clash Lose!!!{nw=1}"
 
-        show Police Engage:
+        show expression (enemy_char + " Engage") as battle_enemy_sprite:
             linear 0.1 xalign 0.3
-        show Police Attack
+        show expression (enemy_char + " Attack") as battle_enemy_sprite
         play sound sfx_swipe
         play sound sfx_punch
-        show Valerie Hit with hpunch
+        show expression (player_char + " Hit") as battle_player_sprite with hpunch
         with Pause(0.5)
 
         $ playerHealth = playerHealth - 1
@@ -103,33 +105,33 @@ label clashing:
     if playerAttack == enemyAttack:
         #draw condition
         play sound sfx_slap
-        show Valerie Hit:
+        show expression (player_char + " Hit") as battle_player_sprite:
             linear 0.1 xalign 0.2
-        show Police Hit:
+        show expression (enemy_char + " Hit") as battle_enemy_sprite:
             linear 0.1 xalign 0.8
         with Pause(0.5)
 
-        "You are using [playerAttack], and the cops use [enemyAttack]{nw=1}"
+        "You are using [playerAttack], and [enemy_char] use [enemyAttack]{nw=1}"
         "Draw!!!{nw=1}"
 
     elif (playerAttack == "Rock" and enemyAttack == "Scissor") or (playerAttack == "Paper" and enemyAttack == "Rock") or (playerAttack == "Scissor" and enemyAttack == "Paper"):
         #Win Clash
         play sound sfx_slap
-        show Valerie Attack:
+        show expression (player_char + " Attack") as battle_player_sprite:
             linear 0.1 xalign 0.4
-        show Police Hit:
+        show expression (enemy_char + " Hit") as battle_enemy_sprite:
             linear 0.1 xalign 0.8
         with Pause(0.5)
 
-        "You are using [playerAttack], and the cops use [enemyAttack]{nw=1}"
+        "You are using [playerAttack], and [enemy_char] use [enemyAttack]{nw=1}"
         "Clash Won!!!{nw=1}"
 
-        show Valerie Engage:
+        show expression (player_char + " Engage") as battle_player_sprite:
             linear 0.1 xalign 0.7
-        show Valerie Attack
+        show expression (player_char + " Attack") as battle_player_sprite
         play sound sfx_swipe
         play sound sfx_punch
-        show Police Hit with hpunch
+        show expression (enemy_char + " Hit") as battle_enemy_sprite with hpunch
         with Pause(0.5)
 
         $ enemyHealth = enemyHealth - 1
@@ -137,21 +139,21 @@ label clashing:
     elif (enemyAttack == "Rock" and playerAttack == "Scissor") or (enemyAttack == "Paper" and playerAttack == "Rock") or (enemyAttack == "Scissor" and playerAttack == "Paper"):
         #Lose Clash
         play sound sfx_slap
-        show Valerie Hit:
+        show expression (player_char + " Hit") as battle_player_sprite:
             linear 0.1 xalign 0.2
-        show Police Attack:
+        show expression (enemy_char + " Attack") as battle_enemy_sprite:
             linear 0.1 xalign 0.4
         with Pause(0.5)
 
-        "You are using [playerAttack], and the cops use [enemyAttack]{nw=1}"
+        "You are using [playerAttack], and [enemy_char] use [enemyAttack]{nw=1}"
         "Clash Lose!!!{nw=1}"
 
-        show Police Engage:
+        show expression (enemy_char + " Engage") as battle_enemy_sprite:
             linear 0.1 xalign 0.3
-        show Police Attack
+        show expression (enemy_char + " Attack") as battle_enemy_sprite
         play sound sfx_swipe
         play sound sfx_punch
-        show Valerie Hit with hpunch
+        show expression (player_char + " Hit") as battle_player_sprite with hpunch
         with Pause(0.5)
 
         $ playerHealth = playerHealth - 1
@@ -159,66 +161,82 @@ label clashing:
     window hide
     return
 
-label battlenode:
+label battlenode(player_char="Valerie", enemy_char="Police", battle_bg="Office", battle_bgm=None, player_hp=5, enemy_hp=5):
     $ renpy.stop_skipping()
-    camera at kg_battle_camera_sway # [KG Camera Start]
-    show kg_battle_embers zorder 50 # [KG Particles Start]
 
     #biar gk bisa rollback dan hilangin quick menu selamat battle
     $ quick_menu = False
     $ renpy.block_rollback()
-    $ quick_menu = False
-    
 
-    $ playerHealth = 5
-    $ enemyHealth = 5
+    label .battle_start:
+        $ playerHealth = player_hp
+        $ enemyHealth = enemy_hp
+        $ playerAttack = "None"
+        $ enemyAttack = "None"
+        $ cdTime = renpy.random.randint(1, 2)
+        $ attackTime = 0.5
 
-    show Valerie Idle at kg_enter_left: # [KG Entrance]
-        zoom 0.2 xalign 0.0 yalign 0.5
-    show Police Idle at kg_enter_right: # [KG Entrance]
-        zoom 0.18 xalign 1.0 yalign 0.5
-    pause 0.65
+        scene expression battle_bg with dissolve
+        if battle_bgm is not None:
+            play music battle_bgm fadein 0.5
 
-    show screen playerHealthUI
-    show screen enemyHealthUI
+        camera at kg_battle_camera_sway # [KG Camera Start]
+        show kg_battle_embers zorder 50 # [KG Particles Start]
 
-    while playerHealth > 0 and enemyHealth > 0:
-        show Valerie Engage:
-            linear 0.3 xalign 0.0
-        show Police Engage:
-            linear 0.3 xalign 1.0
-        show Valerie Idle
-        show Police Idle
-        call screen engageButton
-        play sound sfx_finger_click
-        call clashing
-    hide kg_battle_embers # [KG Particles End]
+        show expression (player_char + " Idle") as battle_player_sprite at kg_enter_left: # [KG Entrance]
+            zoom 0.2 xalign 0.0 yalign 0.5
+        show expression (enemy_char + " Idle") as battle_enemy_sprite at kg_enter_right: # [KG Entrance]
+            zoom 0.18 xalign 1.0 yalign 0.5
+        pause 0.65
 
-    if enemyHealth <= 0:
-        show Valerie Engage:
-            linear 0.3 xalign 0.0
-        show Valerie Idle
-        show Police Dead:
-            zoom 0.2
-        "You Win!!!"
+        show screen playerHealthUI(player_char)
+        show screen enemyHealthUI(enemy_char)
+
+        while playerHealth > 0 and enemyHealth > 0:
+            show expression (player_char + " Engage") as battle_player_sprite:
+                linear 0.3 xalign 0.0
+            show expression (enemy_char + " Engage") as battle_enemy_sprite:
+                linear 0.3 xalign 1.0
+            show expression (player_char + " Idle") as battle_player_sprite
+            show expression (enemy_char + " Idle") as battle_enemy_sprite
+            call screen engageButton
+            play sound sfx_finger_click
+            call clashing(player_char, enemy_char)
+        hide kg_battle_embers # [KG Particles End]
+
         hide screen playerHealthUI
         hide screen enemyHealthUI
-        stop music
+        if enemyHealth <= 0:
+            show expression (player_char + " Engage") as battle_player_sprite:
+                linear 0.3 xalign 0.0
+            show expression (player_char + " Idle") as battle_player_sprite
+            show expression (enemy_char + " Dead") as battle_enemy_sprite:
+                zoom 0.2
+            "You Win!!!"
+            $ battle_result = "win"
+            stop music
+        else:
+            show expression (enemy_char + " Engage") as battle_enemy_sprite:
+                linear 0.3 xalign 1.0
+            show expression (enemy_char + " Idle") as battle_enemy_sprite
+            show expression (player_char + " Dead") as battle_player_sprite
+            "you died"
+            menu:
+                "Do you want to try again?"
+                "Try Again":
+                    jump .battle_start
+                "Give Up":
+                    $ battle_result = "lose"
+            stop music
+
         scene black with dissolve
-    elif playerHealth <= 0:
-        show Police Engage:
-            linear 0.3 xalign 1.0
-        show Police Idle
-        show Valerie Dead
-        "you died"
+        hide screen qte
+        hide screen PickAttack
+        hide screen engageButton
         hide screen playerHealthUI
         hide screen enemyHealthUI
-        hide Valerie with dissolve
-        hide Police
-        menu:
-            "do you wanna try again?"
-            "Try Again":
-                call battlenode
-    
-    camera at kg_camera_reset # [KG Camera Reset]
-    return
+        hide battle_player_sprite
+        hide battle_enemy_sprite
+        hide kg_battle_embers # [KG Particles End]
+        camera at kg_camera_reset # [KG Camera Reset]
+        return battle_result

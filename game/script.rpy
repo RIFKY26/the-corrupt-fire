@@ -362,7 +362,7 @@ label ToTheGovernment:
     scene black with dissolve
     scene Office with dissolve
     play music bgm_battle1
-    call battlenode
+    call battlenode(battle_bg="Office")
     $ renpy.block_rollback()
     $ quick_menu = True
 
@@ -467,7 +467,7 @@ label ToTheGovernment:
             scene black with dissolve
             scene StrangeRoom with dissolve
             play music bgm_battle1
-            call battlenode
+            call battlenode(battle_bg="StrangeRoom")
             $ renpy.block_rollback()
             $ quick_menu = True
             jump meetHanama
